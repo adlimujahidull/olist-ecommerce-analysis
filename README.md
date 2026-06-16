@@ -13,12 +13,20 @@
 
 ## Key findings
 
-> _Filled in after running the analysis — see [`reports/findings.md`](reports/findings.md)._
-> _Embed 2–3 of your best charts here once `reports/figures/` is populated._
+Based on the real data (Sep 2016 – Oct 2018, ~99k orders, **R$15.4M** delivered
+revenue). Full write-up in [`reports/findings.md`](reports/findings.md).
 
-- _Finding 1 …_
-- _Finding 2 …_
-- _Finding 3 …_
+- **Delivery speed drives reviews:** 5-star orders arrive in **10.6 days** on
+  average vs **21.3 days** for 1-star orders — about 2× slower.
+- **Retention is the big gap:** **96.9%** of customers are one-time buyers; only
+  **3.1%** ever order again.
+- **Revenue is concentrated:** São Paulo alone is **37.4%** of revenue; the top 3
+  states (SP, RJ, MG) make up **62.5%**.
+- **Growth then plateau:** monthly revenue grew ~8× through 2017 (peaking at
+  **R$1.15M** in Nov 2017 / Black Friday), then flattened in 2018.
+
+![Monthly revenue trend](reports/figures/01_revenue_trend.png)
+![Delivery time vs review score](reports/figures/04_delivery_vs_review.png)
 
 ---
 
