@@ -1,0 +1,14 @@
+# Core analysis stack
+pandas
+numpy
+matplotlib
+seaborn
+jupyter
+
+# PostgreSQL access (primary path)
+sqlalchemy
+psycopg2-binary
+python-dotenv
+
+# Optional zero-setup SQL path (query the CSVs directly, no Postgres needed)
+duckdb
