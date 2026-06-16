@@ -54,17 +54,25 @@
    ```
 3. **Configure the database:** copy `.env.example` to `.env` and set your local
    PostgreSQL credentials.
-4. **Build the database:**
+4. **Build the database** — pick one path:
+
+   **A) DuckDB (zero setup, recommended to just run it):**
+   ```bash
+   python -m src.build_db            # builds data/processed/olist.duckdb from the CSVs
+   ```
+
+   **B) PostgreSQL (the resume/skills showcase):**
    ```bash
    psql -d ecommerce -f sql/01_schema.sql
-   psql -d ecommerce -f sql/02_load.sql      # or: python -m src.load_data
+   psql -d ecommerce -f sql/02_load.sql
    psql -d ecommerce -f sql/03_cleaning.sql
    ```
-5. **Run the analysis:** `psql -d ecommerce -f sql/04_analysis.sql`, then open
-   the notebooks in `notebooks/` to generate the charts.
+5. **Run the analysis:** execute `sql/04_analysis.sql` against your database,
+   then open the notebooks in `notebooks/` to generate the charts.
 
-> _No PostgreSQL? The DuckDB path (added in a later step) runs the same SQL
-> directly against the CSVs with no database setup._
+> The same schema (`sql/01_schema.sql`) and analysis SQL run on **both** engines.
+> DuckDB lets you reproduce the whole project without installing a database
+> server; PostgreSQL demonstrates the production-style workflow.
 
 ## Questions explored
 
