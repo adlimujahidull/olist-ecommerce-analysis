@@ -24,9 +24,13 @@ revenue). Full write-up in [`reports/findings.md`](reports/findings.md).
   states (SP, RJ, MG) make up **62.5%**.
 - **Growth then plateau:** monthly revenue grew ~8× through 2017 (peaking at
   **R$1.15M** in Nov 2017 / Black Friday), then flattened in 2018.
+- **It's effectively a single-purchase marketplace:** cohort analysis shows only
+  ~**0.5%** of each cohort buys again the next month (RFM + retention in
+  `notebooks/03_rfm_retention.ipynb`).
 
 ![Monthly revenue trend](reports/figures/01_revenue_trend.png)
 ![Delivery time vs review score](reports/figures/04_delivery_vs_review.png)
+![Cohort retention](reports/figures/10_cohort_retention.png)
 
 ---
 
@@ -43,8 +47,8 @@ revenue). Full write-up in [`reports/findings.md`](reports/findings.md).
 ```
 .
 ├── data/            # raw/ and processed/ CSVs (gitignored — see data/README.md)
-├── sql/             # 01_schema, 02_load, 03_cleaning, 04_analysis
-├── notebooks/       # 01_cleaning_eda, 02_visualization
+├── sql/             # 01_schema, 02_load, 03_cleaning, 04_analysis, 05_rfm_retention
+├── notebooks/       # 01_cleaning_eda, 02_visualization, 03_rfm_retention
 ├── src/             # db.py (Postgres helper), load_data.py
 ├── reports/         # figures/ (committed PNGs) + findings.md (written insights)
 └── requirements.txt
