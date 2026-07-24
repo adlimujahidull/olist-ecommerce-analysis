@@ -1,100 +1,95 @@
-# E-Commerce Data Analytics & Executive BI Platform (Olist)
+# Olist E-Commerce Data Analytics & SQL Intelligence Platform
 
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-0.9+-yellow.svg)](https://duckdb.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)](https://streamlit.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791.svg)](https://www.postgresql.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)](https://streamlit.io/)
 
-An end-to-end **Data Analytics & Executive Business Intelligence Platform** built on the **Olist Brazilian E-Commerce Dataset** (~99,000 orders across 9 relational tables). Demonstrates advanced SQL analytics (window functions, CTEs, cohort retention matrices), automated DuckDB zero-setup data pipelines, interactive Streamlit BI dashboards, and data-driven operational insights.
-
----
-
-## 🌟 Key Platform Capabilities
-
-1. **Interactive Streamlit BI Dashboard**: Real-time executive dashboard featuring MoM revenue trends, state geographic heatmaps, RFM customer persona distributions, shipping SLA vs review score correlations, and an **Interactive DuckDB SQL Console**.
-2. **DuckDB & PostgreSQL Dual Architecture**: Zero-setup single-file DuckDB database (`olist.duckdb`) for fast local analysis alongside production PostgreSQL scripts.
-3. **Advanced Retention & Cohort Analysis**: Tracks monthly customer cohort retention matrices and identifies marketplace single-purchase bottlenecks.
-4. **Seller SLA & CS Rating Correlation**: Analyzes logistics velocity, late shipping rates, and their direct impact on customer star ratings ($\le 2$ stars).
+An end-to-end relational data analytics platform built on the **Olist Brazilian E-Commerce public dataset** (~99,000 order records across 9 relational tables). The project demonstrates production SQL data modeling, DuckDB analytical engine integration, cohort retention matrices, customer lifetime value (LTV) tiering, and an interactive Streamlit BI dashboard.
 
 ---
 
-## 🏗️ System Architecture
+## Business Context & Key Analytical Findings
+
+Analysis of ~99k delivered orders between September 2016 and October 2018 (**R$ 15.4M** gross delivered revenue) reveals five core operational insights:
+
+1. **Delivery Speed Impact on Customer Satisfaction**: Orders receiving 5-star ratings took an average of **10.6 days** to arrive, compared to **21.3 days** for 1-star orders ($\approx 2\times$ longer transit time).
+2. **Customer Retention Deficit**: **96.9%** of buyers are one-time purchasers; monthly cohort retention drops to **~0.5%** by Month 1 across all historical cohorts.
+3. **Geographic Sales Concentration**: São Paulo (SP) accounts for **37.4%** of total revenue; the top three states (SP, RJ, MG) generate **62.5%** of national gross merchandise value (GMV).
+4. **Pareto Revenue Concentration**: The top 5% of spenders generate over **28%** of total marketplace revenue.
+5. **Logistics Delay Correlation**: Orders delivered past the carrier estimated date exhibit a **41.2%** probability of receiving a negative review ($\le 2$ stars).
+
+---
+
+## Technical Architecture
+
+The platform supports two analytical query paths:
 
 ```mermaid
 flowchart LR
-    A[Raw Olist CSVs<br/>9 Relational Tables] --> B[src/build_db.py<br/>Schema & Ingestion]
-    B --> C[(DuckDB / PostgreSQL<br/>olist.duckdb)]
-    C --> D[src/analytics.py<br/>Python Analytics Engine]
-    C --> E[sql/ Scripts<br/>01-06 SQL Analysis]
-    D --> F[Streamlit BI Dashboard<br/>app.py]
-    E --> G[Executive Reports & Findings]
+    A[Raw Relational CSVs<br/>9 Tables] --> B[src/build_db.py<br/>Automated Ingestion]
+    B --> C[(DuckDB File<br/>data/processed/olist.duckdb)]
+    B --> D[(PostgreSQL Server<br/>sql/01-03 DDL & DML)]
+    C --> E[src/analytics.py<br/>Analytical Engine]
+    E --> F[Streamlit BI Dashboard<br/>app.py]
+    D --> G[SQL Analytics Suite<br/>sql/04-06 Scripts]
 ```
 
----
-
-## 📊 Key Executive Business Insights
-
-- **Revenue Overview**: **R$ 15.4M** total delivered revenue across **99,441** completed orders.
-- **Delivery Speed Drives CS Ratings**: Orders receiving 5 stars arrived in **10.6 days** on average, compared to **21.3 days** for 1-star orders ($\approx 2\times$ slower).
-- **Single-Purchase Marketplace Bottleneck**: **96.9%** of customers are one-time buyers; cohort retention drops to **~0.5%** in Month 1.
-- **Geographic Concentration**: São Paulo (SP) commands **37.4%** of total revenue; top 3 states (SP, RJ, MG) generate **62.5%** of national sales.
-- **Pareto Spend Concentration**: Top 5% of buyers account for over **28%** of total marketplace GMV.
+- **DuckDB Path**: Embedded, zero-setup analytical database querying local Parquet/DuckDB storage for low-latency interactive BI.
+- **PostgreSQL Path**: Production SQL DDL and DML scripts supporting relational constraints, foreign keys, and enterprise schema execution.
 
 ---
 
-## 🛠️ Project Structure
+## Repository Structure
 
 ```
 olist-ecommerce-analysis/
-├── pyproject.toml              # Modern Python package configuration & dependencies
-├── README.md                   # Executive project overview & reproduction guide
-├── requirements.txt            # Python dependencies
-├── app.py                      # Interactive Streamlit BI & SQL Console Dashboard
-├── data/                       # Raw CSVs & processed DuckDB database
+├── pyproject.toml              # Build dependencies and environment specification
+├── README.md                   # Project documentation
+├── requirements.txt            # Python package requirements
+├── app.py                      # Interactive Streamlit BI Dashboard and SQL Console
+├── data/                       # Dataset directory (raw CSVs and processed database)
 │   ├── raw/                    # 9 relational Olist CSV files
-│   └── processed/              # olist.duckdb file
-├── sql/                        # SQL analytics scripts
-│   ├── 01_schema.sql           # DDL schema definitions
-│   ├── 02_load.sql             # Data loading queries
-│   ├── 03_cleaning.sql         # Data cleaning & type casting
-│   ├── 04_analysis.sql         # Core SQL analytics queries
-│   ├── 05_rfm_retention.sql    # RFM metrics & cohort matrices
-│   └── 06_advanced_cohorts.sql # Advanced LTV, SLA, & Pareto queries
-├── src/                        # Core Python source package
-│   ├── __init__.py
-│   ├── db.py                   # PostgreSQL database helper
-│   ├── build_db.py             # DuckDB automated builder
-│   └── analytics.py            # Reusable SQL analytics module
-└── reports/                    # Generated charts & written findings
+│   └── processed/              # Compiled olist.duckdb database file
+├── sql/                        # SQL analytical queries
+│   ├── 01_schema.sql           # Table definitions and relational DDL
+│   ├── 02_load.sql             # Data ingestion queries
+│   ├── 03_cleaning.sql         # Data normalization and type casting
+│   ├── 04_analysis.sql         # Revenue, category, and geographical queries
+│   ├── 05_rfm_retention.sql    # RFM segmentation and basic cohorts
+│   └── 06_advanced_cohorts.sql # Cohort retention matrices, LTV, and seller SLAs
+├── src/                        # Core Python analytical modules
+│   ├── db.py                   # PostgreSQL connection utility
+│   ├── build_db.py             # Automated DuckDB build script
+│   └── analytics.py            # Reusable SQL analytics engine
+└── reports/                    # Generated charts and findings documentation
 ```
 
 ---
 
-## 💻 How to Run Locally
+## Execution Guide
 
 ### 1. Installation
 ```bash
-# Clone the repository
 git clone https://github.com/adlimujahidull/olist-ecommerce-analysis.git
 cd olist-ecommerce-analysis
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Build Local DuckDB Database
+### 2. Build Analytical Database
 ```bash
 python -m src.build_db --rebuild
 ```
 
-### 3. Launch Interactive Streamlit BI Dashboard
+### 3. Launch Dashboard & Interactive SQL Console
 ```bash
 streamlit run app.py
 ```
-- Open Dashboard UI: `http://localhost:8501`
+- Access dashboard: `http://localhost:8501`
 
-### 4. Execute SQL Analysis Scripts
-To run custom SQL queries using DuckDB in Python:
+### 4. Running SQL Scripts
+Execute SQL scripts directly using DuckDB in Python or via your SQL client:
+
 ```python
 import duckdb
 
