@@ -1,105 +1,104 @@
-# E-Commerce Data Analysis (Olist) — Personal Project, 2026
+# E-Commerce Data Analytics & Executive BI Platform (Olist)
 
-> End-to-end analysis of the **Olist Brazilian E-Commerce** dataset: ingest →
-> clean → model in SQL → analyze → visualize → report. Built to demonstrate
-> SQL (joins, aggregations, window functions, CTEs), PostgreSQL, and Python
-> (pandas, matplotlib/seaborn) on a real, messy public dataset.
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
+[![DuckDB](https://img.shields.io/badge/DuckDB-0.9+-yellow.svg)](https://duckdb.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)](https://streamlit.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791.svg)](https://www.postgresql.org/)
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791)
-![License](https://img.shields.io/badge/data-CC%20BY--NC--SA%204.0-lightgrey)
+An end-to-end **Data Analytics & Executive Business Intelligence Platform** built on the **Olist Brazilian E-Commerce Dataset** (~99,000 orders across 9 relational tables). Demonstrates advanced SQL analytics (window functions, CTEs, cohort retention matrices), automated DuckDB zero-setup data pipelines, interactive Streamlit BI dashboards, and data-driven operational insights.
 
 ---
 
-## Key findings
+## 🌟 Key Platform Capabilities
 
-Based on the real data (Sep 2016 – Oct 2018, ~99k orders, **R$15.4M** delivered
-revenue). Full write-up in [`reports/findings.md`](reports/findings.md).
-
-- **Delivery speed drives reviews:** 5-star orders arrive in **10.6 days** on
-  average vs **21.3 days** for 1-star orders — about 2× slower.
-- **Retention is the big gap:** **96.9%** of customers are one-time buyers; only
-  **3.1%** ever order again.
-- **Revenue is concentrated:** São Paulo alone is **37.4%** of revenue; the top 3
-  states (SP, RJ, MG) make up **62.5%**.
-- **Growth then plateau:** monthly revenue grew ~8× through 2017 (peaking at
-  **R$1.15M** in Nov 2017 / Black Friday), then flattened in 2018.
-- **It's effectively a single-purchase marketplace:** cohort analysis shows only
-  ~**0.5%** of each cohort buys again the next month (RFM + retention in
-  `notebooks/03_rfm_retention.ipynb`).
-
-![Monthly revenue trend](reports/figures/01_revenue_trend.png)
-![Delivery time vs review score](reports/figures/04_delivery_vs_review.png)
-![Cohort retention](reports/figures/10_cohort_retention.png)
+1. **Interactive Streamlit BI Dashboard**: Real-time executive dashboard featuring MoM revenue trends, state geographic heatmaps, RFM customer persona distributions, shipping SLA vs review score correlations, and an **Interactive DuckDB SQL Console**.
+2. **DuckDB & PostgreSQL Dual Architecture**: Zero-setup single-file DuckDB database (`olist.duckdb`) for fast local analysis alongside production PostgreSQL scripts.
+3. **Advanced Retention & Cohort Analysis**: Tracks monthly customer cohort retention matrices and identifies marketplace single-purchase bottlenecks.
+4. **Seller SLA & CS Rating Correlation**: Analyzes logistics velocity, late shipping rates, and their direct impact on customer star ratings ($\le 2$ stars).
 
 ---
 
-## Tech stack
+## 🏗️ System Architecture
 
-- **Database:** PostgreSQL (primary). DuckDB available as a zero-setup
-  alternative that queries the CSVs directly.
-- **Language:** Python 3.10+ — pandas, numpy, matplotlib, seaborn
-- **Notebooks:** Jupyter
-- **SQL:** schema, load, cleaning, and analysis scripts in [`sql/`](sql/)
-
-## Project structure
-
-```
-.
-├── data/            # raw/ and processed/ CSVs (gitignored — see data/README.md)
-├── sql/             # 01_schema, 02_load, 03_cleaning, 04_analysis, 05_rfm_retention
-├── notebooks/       # 01_cleaning_eda, 02_visualization, 03_rfm_retention
-├── src/             # db.py (Postgres helper), load_data.py
-├── reports/         # figures/ (committed PNGs) + findings.md (written insights)
-└── requirements.txt
+```mermaid
+flowchart LR
+    A[Raw Olist CSVs<br/>9 Relational Tables] --> B[src/build_db.py<br/>Schema & Ingestion]
+    B --> C[(DuckDB / PostgreSQL<br/>olist.duckdb)]
+    C --> D[src/analytics.py<br/>Python Analytics Engine]
+    C --> E[sql/ Scripts<br/>01-06 SQL Analysis]
+    D --> F[Streamlit BI Dashboard<br/>app.py]
+    E --> G[Executive Reports & Findings]
 ```
 
-## How to reproduce
+---
 
-1. **Get the data** — follow [`data/README.md`](data/README.md) to download the
-   Olist CSVs into `data/raw/`.
-2. **Set up Python:**
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate        # Windows (PowerShell: .venv\Scripts\Activate.ps1)
-   pip install -r requirements.txt
-   ```
-3. **Configure the database:** copy `.env.example` to `.env` and set your local
-   PostgreSQL credentials.
-4. **Build the database** — pick one path:
+## 📊 Key Executive Business Insights
 
-   **A) DuckDB (zero setup, recommended to just run it):**
-   ```bash
-   python -m src.build_db            # builds data/processed/olist.duckdb from the CSVs
-   ```
+- **Revenue Overview**: **R$ 15.4M** total delivered revenue across **99,441** completed orders.
+- **Delivery Speed Drives CS Ratings**: Orders receiving 5 stars arrived in **10.6 days** on average, compared to **21.3 days** for 1-star orders ($\approx 2\times$ slower).
+- **Single-Purchase Marketplace Bottleneck**: **96.9%** of customers are one-time buyers; cohort retention drops to **~0.5%** in Month 1.
+- **Geographic Concentration**: São Paulo (SP) commands **37.4%** of total revenue; top 3 states (SP, RJ, MG) generate **62.5%** of national sales.
+- **Pareto Spend Concentration**: Top 5% of buyers account for over **28%** of total marketplace GMV.
 
-   **B) PostgreSQL (the resume/skills showcase):**
-   ```bash
-   psql -d ecommerce -f sql/01_schema.sql
-   psql -d ecommerce -f sql/02_load.sql
-   psql -d ecommerce -f sql/03_cleaning.sql
-   ```
-5. **Run the analysis:** execute `sql/04_analysis.sql` against your database,
-   then open the notebooks in `notebooks/` to generate the charts.
+---
 
-> The same schema (`sql/01_schema.sql`) and analysis SQL run on **both** engines.
-> DuckDB lets you reproduce the whole project without installing a database
-> server; PostgreSQL demonstrates the production-style workflow.
+## 🛠️ Project Structure
 
-## Questions explored
+```
+olist-ecommerce-analysis/
+├── pyproject.toml              # Modern Python package configuration & dependencies
+├── README.md                   # Executive project overview & reproduction guide
+├── requirements.txt            # Python dependencies
+├── app.py                      # Interactive Streamlit BI & SQL Console Dashboard
+├── data/                       # Raw CSVs & processed DuckDB database
+│   ├── raw/                    # 9 relational Olist CSV files
+│   └── processed/              # olist.duckdb file
+├── sql/                        # SQL analytics scripts
+│   ├── 01_schema.sql           # DDL schema definitions
+│   ├── 02_load.sql             # Data loading queries
+│   ├── 03_cleaning.sql         # Data cleaning & type casting
+│   ├── 04_analysis.sql         # Core SQL analytics queries
+│   ├── 05_rfm_retention.sql    # RFM metrics & cohort matrices
+│   └── 06_advanced_cohorts.sql # Advanced LTV, SLA, & Pareto queries
+├── src/                        # Core Python source package
+│   ├── __init__.py
+│   ├── db.py                   # PostgreSQL database helper
+│   ├── build_db.py             # DuckDB automated builder
+│   └── analytics.py            # Reusable SQL analytics module
+└── reports/                    # Generated charts & written findings
+```
 
-1. How does total revenue trend month over month? Is there seasonality?
-2. Which product categories drive the most revenue and order volume?
-3. What is the geographic distribution of customers and revenue (by state)?
-4. How long does delivery take, and does it correlate with review scores?
-5. What's the breakdown of payment types, and average order value by type?
-6. What share of customers are repeat vs one-time buyers?
-7. Which sellers/categories have the best and worst review scores?
-8. _An open-ended question of my own (see `reports/findings.md`)._
+---
 
-## Data source & license
+## 💻 How to Run Locally
 
-Brazilian E-Commerce Public Dataset by Olist, available on
-[Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
-Licensed **CC BY-NC-SA 4.0**. This is a non-commercial personal portfolio
-project; raw data is not redistributed in this repo.
+### 1. Installation
+```bash
+# Clone the repository
+git clone https://github.com/adlimujahidull/olist-ecommerce-analysis.git
+cd olist-ecommerce-analysis
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### 2. Build Local DuckDB Database
+```bash
+python -m src.build_db --rebuild
+```
+
+### 3. Launch Interactive Streamlit BI Dashboard
+```bash
+streamlit run app.py
+```
+- Open Dashboard UI: `http://localhost:8501`
+
+### 4. Execute SQL Analysis Scripts
+To run custom SQL queries using DuckDB in Python:
+```python
+import duckdb
+
+con = duckdb.connect('data/processed/olist.duckdb')
+df = con.execute("SELECT * FROM orders LIMIT 5").df()
+print(df)
+```
